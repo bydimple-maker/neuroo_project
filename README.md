@@ -8,14 +8,23 @@ HTML · CSS · JavaScript 만으로 만들어져 별도 프로그램 없이 어�
 ```
 neuru-project/
 ├─ index.html                페이지 전체 (글·사진 캡션·연락처)
-├─ preview-desktop.png       데스크톱 미리보기 (전체 페이지)
-├─ preview-mobile.png        모바일 미리보기 (전체 페이지)
+├─ preview-desktop.png       데스크톱 미리보기 (로컬 확인용, 사이트에는 올리지 않음)
+├─ preview-mobile.png        모바일 미리보기 (로컬 확인용, 사이트에는 올리지 않음)
 └─ assets/
    ├─ css/style.css          디자인 (색 · 타이포그래피 · 레이아웃)
    ├─ js/main.js             필터 · 라이트박스 · 문의 폼
    ├─ fonts/                 Pretendard, Cormorant Garamond (오프라인 포함)
    └─ img/works/             사진 (b = 시공 사례, r = 3D 렌더링, s = 스튜디오)
 ```
+
+## 공개 주소
+
+**https://bydimple-maker.github.io/neuroo_project/** — GitHub Pages로 공개되어 있습니다.
+저장소: https://github.com/bydimple-maker/neuroo_project
+
+- 홈페이지는 이 폴더를 `main` 브랜치에 `git push` 하면 1분 안에 반영됩니다.
+- `preview-*.png`와 `.qa/`는 `.gitignore`로 올리지 않게 해 두었습니다.
+- 주소를 바꾸려면(개인 도메인 연결 등) `index.html`의 `og:url`·`og:image`·`canonical` 세 곳의 주소도 함께 바꿔 주세요.
 
 ## 보는 방법
 

@@ -19,8 +19,14 @@ neuru-project/
 
 ## 공개 주소
 
-**https://bydimple-maker.github.io/neuroo_project/** — GitHub Pages로 공개되어 있습니다.
+**https://neurooproject.com/** — 개인 도메인 연결된 대표 주소입니다.
+**https://www.neurooproject.com/** — 같은 사이트(www).
+**https://bydimple-maker.github.io/neuroo_project/** — 기존 GitHub Pages 주소(대표 주소로 리디렉션).
 저장소: https://github.com/bydimple-maker/neuroo_project
+
+- 도메인은 가비아에서 등록·DNS 관리합니다(`CNAME` 파일이 GitHub Pages에 이 도메인을 알려 줍니다).
+- DNS: `@` A 4개(185.199.108~111.153), `www` CNAME → `bydimple-maker.github.io.`
+- 검색엔진용 `robots.txt` · `sitemap.xml`이 함께 올라가 있습니다.
 
 - 홈페이지는 이 폴더를 `main` 브랜치에 `git push` 하면 1분 안에 반영됩니다.
 - `preview-*.png`와 `.qa/`는 `.gitignore`로 올리지 않게 해 두었습니다.

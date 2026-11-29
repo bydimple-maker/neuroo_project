@@ -266,9 +266,15 @@
   var form = $('#inquiry');
   var status = $('#form-status');
   var copyBtn = $('#copy-btn');
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   var EMAIL = 'neuroo_p@naver.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
 
-  function say(msg) { if (status) status.textContent = msg; }
+  function say(msg, isError) {
+    if (!status) return;
+    status.textContent = msg;
+    status.classList.toggle('is-error', !!isError);
+  }
 
   function readForm() {
     return {
@@ -298,17 +304,56 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = readForm();
-      if (!d.name) { say('성함을 적어주세요.'); $('#f-name').focus(); return; }
-      if (!d.contact) { say('연락처를 적어주세요.'); $('#f-contact').focus(); return; }
-      if (!d.message) { say('문의 내용을 적어주세요.'); $('#f-message').focus(); return; }
+      if (!d.name) { say('성함을 적어주세요.', true); $('#f-name').focus(); return; }
+      if (!d.contact) { say('연락처를 적어주세요.', true); $('#f-contact').focus(); return; }
+      if (!d.message) { say('문의 내용을 적어주세요.', true); $('#f-message').focus(); return; }
 
-      var subject = '[공간 문의] ' + d.name + ' · ' + d.type + (d.area ? ' · ' + d.area : '');
-      var url = 'mailto:' + EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(asText(d));
+      if (submitBtn && submitBtn.disabled) return;
 
-      say('메일 앱을 여는 중입니다. 열리지 않으면 아래 내용 복사를 이용해 주세요.');
-      window.location.href = url;
+      var originalLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중...';
+      }
+      say('', false);
+
+      function restore() {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: d.name,
+          contact: d.contact,
+          type: d.type,
+          area: d.area || '-',
+          message: d.message,
+          _subject: '[느루프로젝트 홈페이지 문의] ' + (d.name || d.contact),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          var ok = res.ok && (data.success === true || data.success === 'true');
+          if (!ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+          return data;
+        });
+      }).then(function () {
+        restore();
+        form.reset();
+        say('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', false);
+      }).catch(function () {
+        restore();
+        say('전송에 문제가 있어 내용을 복사해 ' + EMAIL + '으로 보내주세요.', true);
+      });
     });
   }
 
@@ -316,7 +361,7 @@
     copyBtn.addEventListener('click', function () {
       var d = readForm();
       if (!d.name && !d.contact && !d.message) {
-        say('문의 내용을 먼저 적어주세요.');
+        say('문의 내용을 먼저 적어주세요.', true);
         return;
       }
       var text = asText(d);
@@ -334,12 +379,12 @@
         document.body.removeChild(ta);
         say(ok
           ? EMAIL + ' 으로 붙여넣어 보내주세요.'
-          : '복사가 어려우면 ' + EMAIL + ' 으로 직접 적어 보내주세요.');
+          : '복사가 어려우면 ' + EMAIL + ' 으로 직접 적어 보내주세요.', !ok);
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          say('문의 내용을 복사했습니다. ' + EMAIL + ' 으로 붙여넣어 보내주세요.');
+          say('문의 내용을 복사했습니다. ' + EMAIL + ' 으로 붙여넣어 보내주세요.', false);
         }).catch(fallback);
       } else {
         fallback();

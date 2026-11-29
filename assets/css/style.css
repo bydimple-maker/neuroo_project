@@ -1018,6 +1018,9 @@ body.is-menu-open .menu-btn-bars i:last-child { top: 3px; transform: rotate(-45d
   font-weight: 300;
   color: #c9b491;
 }
+.form-status.is-error {
+  color: #e6a58f;
+}
 
 /* Footer */
 .site-foot {

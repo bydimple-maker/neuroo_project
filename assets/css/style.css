@@ -793,6 +793,33 @@ body.is-menu-open .menu-btn-bars i:last-child { top: 3px; transform: rotate(-45d
 }
 .studio-info a:hover { border-bottom-color: currentColor; }
 
+.studio-info .studio-press { grid-column: 1 / -1; }
+.studio-press-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 48ch;
+}
+.studio-info .studio-press-link .studio-press-quote {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.studio-info .studio-press-link .studio-press-credit {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.studio-info a.studio-press-link:hover { border-bottom-color: transparent; }
+.studio-press-link:hover .studio-press-quote {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
 .studio-shot {
   margin-top: clamp(52px, 7vw, 104px);
 }

@@ -65,7 +65,7 @@ python3 -m http.server 8000
 | 무엇 | 파일에서 찾을 문자열 |
 | --- | --- |
 | 인스타그램 주소 | `instagram.com/byhee__` / `instagram.com/np_neuroo` |
-| 전화번호 | `tel:+821071742423` / `010-7174-2423` |
+| 전화번호 | `tel:050713932423` / `0507-1393-2423` |
 | 이메일 | `neuroo_p@naver.com` |
 | 주소 | `여의서로 43 한서 902` |
 | 블로그 링크 | `m.blog.naver.com/hansungid_mapo` |
